@@ -1,0 +1,23 @@
+services:
+  green-country-tickets:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: green-country-tickets
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT_HOST:-8085}:8080"
+      - "${HTTPS_PORT_HOST:-8443}:8443"
+    environment:
+      - CERT_HOST_IP=${CERT_HOST_IP:-127.0.0.1}
+      - WHISPER_MODEL=${WHISPER_MODEL:-tiny.en}
+      - DEFAULT_REFERENCE_URL=${DEFAULT_REFERENCE_URL:-https://www.bartlesvilleradio.com/site/green_country_christmas.html}
+      - DATA_DIR=/data
+      - MODELS_DIR=/app/models
+      - STATIC_DIR=/app/static
+    volumes:
+      - ./data:/data
+      - whisper-models:/app/models
+
+volumes:
+  whisper-models:
