@@ -2,6 +2,8 @@
 
 A mobile-first, Dockerized Progressive Web App (PWA) for scanning, tracking, looking up, and live-monitoring **Green Country Christmas** tickets from [Bartlesville Radio](https://www.bartlesvilleradio.com/site/green_country_christmas.html) (`KWON`, `KYFM`, `KRIG`, `KPGM`).
 
+> **Note:** This project was vibe coded using **Antigravity**.
+
 ---
 
 ## Features
